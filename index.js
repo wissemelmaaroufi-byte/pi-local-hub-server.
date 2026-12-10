@@ -13,6 +13,10 @@ app.use((req, res, next) => {
 const PI_API_KEY = process.env.PI_API_KEY;
 const PI_API = "https://api.minepi.com/v2";
 
+app.get("/", (req, res) => {
+  res.status(200).send("Servidor Pi listo");
+});
+
 app.post("/api/payments/approve", async (req, res) => {
   const { paymentId } = req.body;
   try {
